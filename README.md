@@ -16,19 +16,19 @@ DEL LAB/
 │   ├── DEL_Lab01.ipynb                                 # Optimization, regularization & architecture on Fashion-MNIST
 │   └── output/                                         # 9 figures
 ├── lab 02/
-│   ├── Lab2_HF_Conv_CNN(1).ipynb                       # Hugging Face Hub, NumPy conv/pooling, CNN on CIFAR-10
+│   ├── Lab2_HF_Conv_CNN.ipynb                          # Hugging Face Hub, NumPy conv/pooling, CNN on CIFAR-10
 │   └── output/                                         # 8 figures
 ├── lab 03/
-│   ├── Lab3_ResNet_TransferLearning_GradCAM(1).ipynb   # Residual CNNs, BN & augmentation, transfer learning, Grad-CAM
+│   ├── Lab3_ResNet_TransferLearning_GradCAM.ipynb      # Residual CNNs, BN & augmentation, transfer learning, Grad-CAM
 │   └── output/                                         # 6 figures
 ├── lab 04/
-│   ├── Lab4_AGNews_MultiKernel_CNN(1).ipynb            # Multi-kernel 1D CNN + char-word fusion on AG News
+│   ├── Lab4_AGNews_MultiKernel_CNN.ipynb               # Multi-kernel 1D CNN + char-word fusion on AG News
 │   └── output/                                         # 10 figures
 ├── lab 05/
-│   ├── Lab5_NumPy_RNN_BPTT(1).ipynb                    # RNN and BPTT from scratch in NumPy on spoken digits
+│   ├── Lab5_NumPy_RNN_BPTT.ipynb                       # RNN and BPTT from scratch in NumPy on spoken digits
 │   └── output/                                         # 5 figures
 ├── lab 06/
-│   ├── Lab6_RNN_LSTM_GRU(1).ipynb                      # SimpleRNN vs LSTM vs GRU, gradient clipping, IMDB sentiment
+│   ├── Lab6_RNN_LSTM_GRU.ipynb                         # SimpleRNN vs LSTM vs GRU, gradient clipping, IMDB sentiment
 │   └── output/                                         # 5 figures
 ├── requirements.txt
 └── README.md
