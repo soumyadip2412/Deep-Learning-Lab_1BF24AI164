@@ -1,0 +1,24 @@
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# Virtual environment (see README setup)
+venv/
+.venv/
+
+# Datasets and cached features downloaded on the first run
+data/
+*.npz
+
+# Saved model weights
+*.pt
+*.pth
+
+# Secrets (e.g. a Hugging Face token)
+.env
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store

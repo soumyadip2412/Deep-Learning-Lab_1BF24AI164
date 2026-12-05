@@ -1,0 +1,20 @@
+# Core
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+
+# Deep learning (PyTorch)
+# torchvision >= 0.13 is needed for the pretrained-weights API (MobileNetV3, Lab 3)
+torch>=2.1
+torchvision>=0.16
+
+# Hugging Face (Labs 2, 4 & 6)
+datasets>=2.18
+huggingface_hub>=0.22
+
+# Audio features: MFCCs for the spoken-digit dataset (Lab 5)
+librosa>=0.10
+
+# Running the notebooks locally
+jupyter>=1.0
+ipykernel>=6.0
