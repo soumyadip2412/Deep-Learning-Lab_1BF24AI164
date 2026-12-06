@@ -20,10 +20,10 @@ DEL LAB/
 │   └── output/                                         # 8 figures
 ├── lab 03/
 │   ├── Lab3_ResNet_TransferLearning_GradCAM.ipynb      # Residual CNNs, BN & augmentation, transfer learning, Grad-CAM
-│   └── output/                                         # 6 figures
+│   └── output/                                         # 8 figures
 ├── lab 04/
 │   ├── Lab4_AGNews_MultiKernel_CNN.ipynb               # Multi-kernel 1D CNN + char-word fusion on AG News
-│   └── output/                                         # 10 figures
+│   └── output/                                         # 11 figures
 ├── lab 05/
 │   ├── Lab5_NumPy_RNN_BPTT.ipynb                       # RNN and BPTT from scratch in NumPy on spoken digits
 │   └── output/                                         # 5 figures
@@ -76,35 +76,32 @@ Each experiment produces loss and accuracy plots and a summary comparison table.
 ## Lab 3 — Residual CNNs, Augmentation & BatchNorm, Transfer Learning, Feature Maps & Grad-CAM
 
 **Part A — Data augmentation (on GPU tensors)**
-- Random crop (reflect-pad 4 px), horizontal flip, brightness jitter
+- Random horizontal flip and a random 32×32 crop from the image reflect-padded by 4 px
 
-**Part B — Plain vs Residual CNN**
-- Residual block: `y = ReLU(F(x) + shortcut(x))`
-- Gradient flow at initialization in 56-layer plain vs residual networks
-- Training: AdamW + One-Cycle LR, mixed precision, gradient clipping
-- 32-layer experiments with an ablation:
+**Part B — Plain vs Residual CNN, with and without BatchNorm and augmentation**
+- Residual block: `y = ReLU(F(x) + x)`; the plain block is the same without the shortcut
+- 32 layers (stem + 3 stages × 5 blocks × 2 convs + linear head), AdamW + One-Cycle LR, 12 epochs
 
-| Run | Shortcut | BatchNorm | Augmentation | Test accuracy |
-|-----|:--------:|:---------:|:------------:|:-------------:|
-| Plain CNN | ✗ | ✓ | ✓ | 82.50 % |
-| **Residual CNN** | ✓ | ✓ | ✓ | **88.83 %** |
-| Residual, no BN | ✓ | ✗ | ✓ | 85.57 % |
-| Residual, no augmentation | ✓ | ✓ | ✗ | 85.20 % |
+| Run | Shortcut | BatchNorm | Augmentation | Train acc | Test acc | Gap |
+|-----|:--------:|:---------:|:------------:|:---------:|:--------:|:---:|
+| Plain CNN | ✗ | ✓ | ✓ | 81.55 % | 79.85 % | 0.017 |
+| **Residual CNN** | ✓ | ✓ | ✓ | 92.04 % | **89.33 %** | 0.027 |
+| Residual, no BN | ✓ | ✗ | ✓ | 83.17 % | 82.33 % | 0.008 |
+| Residual, no augmentation | ✓ | ✓ | ✗ | 99.85 % | 86.86 % | 0.130 |
 
 **Part C — Transfer learning with MobileNetV3-Small (ImageNet-pretrained)**
-- Balanced CIFAR-10 subset: 5,000 train / 2,000 test images, up-scaled to 128×128
+- CIFAR-10 subset: 5,000 train / 2,000 test images, up-scaled to 128×128, 8 epochs
 
-| Strategy | What is trained | Test accuracy |
-|----------|-----------------|:-------------:|
-| Frozen feature extraction | Classifier head only | 80.70 % |
-| **Partial fine-tuning** | Head + last 4 feature blocks | **85.45 %** |
-| Scratch baseline | Small residual CNN, random init | 61.40 % |
+| Strategy | What is trained | Trainable params | Test accuracy |
+|----------|-----------------|-----------------:|:-------------:|
+| Frozen feature extraction | Classifier head only | 601,098 | 81.50 % |
+| **Partial fine-tuning** | Head + last 4 feature blocks (smaller LR) | 1,337,586 | **85.40 %** |
 
 **Part D — Feature-map visualization** using forward hooks on each stage of the residual CNN
 
-**Part E — Grad-CAM** heatmaps showing where the network looks when it makes a prediction
+**Part E — Grad-CAM** heatmaps for the residual CNN and the fine-tuned MobileNetV3, showing where each network looks when it makes a prediction
 
-> Recommended: run on Google Colab with a **T4 GPU** (about 15–20 min for the full notebook). Set `QUICK = True` in the setup cell for a 2-minute dry run.
+> Recommended: run on Google Colab with a **T4 GPU** (about 25 min for the full notebook).
 
 ---
 
@@ -119,11 +116,11 @@ Topic classification of news articles (4 classes, 120,000 train / 7,600 test, fr
 
 | Model | Params | Clean acc | Acc at p = 0.3 |
 |-------|-------:|:---------:|:--------------:|
-| Mean-embedding baseline | 3.84 M | 91.53 % | 89.03 % |
-| Word CNN (k = 3, 4, 5) | 4.00 M | 91.18 % | 88.42 % |
-| Word CNN, single kernel k = 3 | 3.96 M | 91.25 % | 88.91 % |
-| Char CNN only | 0.05 M | 89.20 % | 87.70 % |
-| **Char–Word Fusion (extension)** | 4.05 M | 91.34 % | **89.38 %** |
+| Mean-embedding baseline | 3.84 M | **91.53 %** | 89.03 % |
+| Word CNN (k = 3, 4, 5) | 4.00 M | 91.07 % | 88.42 % |
+| Word CNN, single kernel k = 3 | 3.96 M | 91.33 % | 89.07 % |
+| Char CNN only | 0.05 M | 89.25 % | 87.71 % |
+| **Char–Word Fusion (extension)** | 4.05 M | **91.53 %** | **89.16 %** |
 
 > Recommended: run on Google Colab with a **T4 GPU** (about 10 min). Set `QUICK = True` for a 1-minute dry run.
 
